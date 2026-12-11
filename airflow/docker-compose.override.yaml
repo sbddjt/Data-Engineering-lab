@@ -1,0 +1,12 @@
+services:
+  airflow-worker:
+    env_file:
+      - ../.env
+
+    environment:
+      PYTHONPATH: /opt/airflow/etl
+      POSTGRES_HOST: de-lab-postgres
+      POSTGRES_PORT: "5432"
+
+    volumes:
+      - ../src:/opt/airflow/etl/src:ro

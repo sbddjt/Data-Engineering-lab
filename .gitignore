@@ -15,3 +15,7 @@ wheels/
 
 # Test cache
 .pytest_cache/
+
+# Airflow
+airflow/logs/
+airflow/config/
