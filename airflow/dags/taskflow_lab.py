@@ -1,6 +1,7 @@
 import pendulum
 from airflow.sdk import dag, task
 import logging
+from datetime import timedelta
 
 @dag(
     dag_id = "taskflow_lab",
@@ -14,8 +15,23 @@ def taskflow_lab():
     def extract():
         return [10, 20, 30, 40, 50]
 
-    @task
+    @task(
+    retries=2,
+    retry_delay=timedelta(seconds=60)
+)
     def transform(data):
+        context = get_current_context()
+        ti = context["ti"]
+
+        logging.info(f"Run ID: {context['run_id']}")
+        logging.info(f"Task ID: {ti.task_id}")
+        logging.info(f"Try Number: {ti.try_number}")
+
+        if ti.try_number == 1:
+            raise ValueError("의도적인 첫 번째 시도 실패")
+
+        time.sleep(10)
+
         return sum(data)
 
     @task
