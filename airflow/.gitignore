@@ -1,0 +1,7 @@
+# Generated Airflow runtime files
+/logs/
+/config/
+/airflow.cfg
+/airflow.db
+/webserver_config.py
+/simple_auth_manager_passwords.json*
