@@ -1,6 +1,7 @@
 import pendulum
-from airflow.sdk import dag, task
+from airflow.sdk import dag, task, get_current_context
 import logging
+import time
 from datetime import timedelta
 
 @dag(
